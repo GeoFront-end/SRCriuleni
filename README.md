@@ -86,14 +86,26 @@ npm run test:e2e  # browser headless Chrome via CDP (28 teste)
 
 Testele pornesc serverul pe porturi temporare și folosesc directoare temporare pentru date/upload-uri. Pentru E2E se poate seta `CHROME_PATH`, `E2E_PORT` (implicit 4717) și `E2E_DEBUG_PORT` (implicit 9337).
 
+## Publicare pe GitHub Pages
+
+GitHub Pages servește doar fișiere statice, așa că site-ul public este exportat ca snapshot static în `docs/` (fără panoul de administrare):
+
+```bash
+npm run build:pages
+# alt nume de repo: npm run build:pages -- --base=/NumeRepo
+```
+
+Exportul randează paginile publicate din baza de date locală în `docs/` (`index.html`, `<slug>/index.html`, `404.html`), copiază stilurile, scripturile și fișierele media necesare și rescrie linkurile pentru subcalea repo-ului (implicit `/SRCriuleni`). Pagina publică: <https://geofront-end.github.io/SRCriuleni/>. După modificări de conținut în CMS, rulați din nou `npm run build:pages` și faceți commit/push. Panoul `/admin` și API-ul CMS necesită serverul Node.
+
 ## Structură
 
 ```
 server.js            serverul HTTP, rutele publice și API-ul CMS
 lib/                 autentificare, bază de date, mailer, render SSR, secțiuni, iconițe, migrare conținut
 content/legacy.json  conținutul inițial importat la prima inițializare (migrat automat)
-scripts/             main.js (site public), a11y.js (accesibilitate), admin.js (SPA admin)
+scripts/             main.js (site public), a11y.js (accesibilitate), admin.js (SPA admin), build-pages.js (export static)
 styles/              style.css (site public), admin.css (panou), resurse SVG
+docs/                exportul static pentru GitHub Pages (generat de npm run build:pages)
 admin.html           punctul de intrare al panoului de administrare
 tests/               api.test.js și e2e.js
 data/                baza de date SQLite și outbox (generat, ignorat de git)
