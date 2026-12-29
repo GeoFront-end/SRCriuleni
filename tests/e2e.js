@@ -580,7 +580,7 @@ async function main() {
     assert.ok(!contact.text.includes('24/7') && contact.text.includes('24/24'));
     assert.equal(contact.mapEls, 0, 'campus map element removed');
     assert.ok(!/campus|schema orientativă|planul campusului|google\.com\/maps/i.test(contact.html), 'no campus map references');
-    assert.match(contact.text, /0248 12 123/);
+    assert.match(contact.text, /0248 22 136/);
     checkErrors('modern public UI');
   });
 

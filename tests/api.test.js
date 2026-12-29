@@ -822,8 +822,8 @@ async function mutateDraft(client, fn, opts = {}) {
       assert.ok(cards.length >= 6, `expected contact cards, found ${cards.length}`);
       assert.match(html, /contact-card-icon[\s\S]*?med-icon/);
       assert.match(html, /ADRESĂ POȘTALĂ/);
-      assert.match(html, /0248 12 123/);
-      assert.match(html, /0248 12 103/);
+      assert.match(html, /0248 22 136/);
+      assert.match(html, /068 604 733/);
       assert.match(html, /srcriuleni@ms\.md/);
       assert.doesNotMatch(html, /campus/i);
       assert.doesNotMatch(html, /schema orientativă/i);
@@ -883,7 +883,7 @@ async function mutateDraft(client, fn, opts = {}) {
 
     await test('Deleting a department and restoring data removes it everywhere after publish', async () => {
       const originalDeptName = 'Secția Terapie generală';
-      const originalPhone = '0248 12 123';
+      const originalPhone = '0248 22 136';
       const removedName = 'Secția Test Adăugată SYNC-9Q';
       const { res } = await mutateDraft(sa, (data) => {
         data.settings.phoneAdmin = originalPhone;
