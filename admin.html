@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panou de administrare — IMSP Spitalul Raional Criuleni</title>
+  <link rel="icon" type="image/svg+xml" href="/styles/svgs/Union.svg">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <div id="adminApp" class="admin-app">
+    <div class="adm-loading" role="status">
+      <span class="adm-spinner" aria-hidden="true"></span>
+      <p>Se încarcă panoul de administrare…</p>
+    </div>
+  </div>
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif;">Panoul de administrare necesită JavaScript activat.</p>
+  </noscript>
+  <div id="admModalRoot"></div>
+  <div id="admToastRoot" class="adm-toast-root" aria-live="polite"></div>
+  <script src="/scripts/admin.js" defer></script>
+</body>
+</html>
