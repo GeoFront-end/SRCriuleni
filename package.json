@@ -1,0 +1,14 @@
+{
+  "name": "srcriuleni-cms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site-ul public și sistemul de administrare CMS pentru IMSP Spitalul Raional Criuleni",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/api.test.js",
+    "test:e2e": "node --disable-warning=ExperimentalWarning tests/e2e.js"
+  }
+}
